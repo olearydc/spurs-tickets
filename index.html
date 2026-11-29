@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spurs Tickets for Members</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spurs Tickets">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Spurs home games we're not going to, with tickets available to members.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#132257">
@@ -112,6 +117,18 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
   .month{margin:12px 0 6px}
   h1{font-size:34px}
 }
+.how{margin-top:8px;max-width:62ch;font-size:14px;color:#c9d3f5}
+.how summary{cursor:pointer;color:var(--sky);font-weight:600;width:max-content;padding:4px 0;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:" +";}.how[open] summary::after{content:" \2212"}
+.how ol{margin:6px 0 4px;padding-left:20px}.how li{margin:3px 0}
+.matchday{background:var(--card);border-radius:14px;padding:4px 18px;margin-top:26px}
+.matchday summary{cursor:pointer;font:800 20px/1.2 Archivo,system-ui,sans-serif;font-stretch:72%;text-transform:uppercase;font-style:italic;padding:12px 0;list-style:none}
+.matchday summary::-webkit-details-marker{display:none}
+.matchday summary::after{content:" +";color:var(--mut)}.matchday[open] summary::after{content:" \2212"}
+.matchday ul{margin:0 0 8px;padding-left:20px}.matchday li{margin:4px 0}
+.matchday p{margin:0 0 14px;color:var(--mut);font-size:14px}.matchday a{color:inherit}
+@media print{.how,.matchday{display:none}}
 </style></head><body><div id="root"><p class="loading">Loading fixtures...</p></div>
 <script>
 {
@@ -159,16 +176,18 @@ function render(){
   if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing available right now. Check back later.':'No home matches left this season.'}</div>`;
   let hero='';
   if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next available game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'}</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div><div class="cd" id="cd" data-ko="${utc(next.dt,0)}" data-ask="${askBy(next,st).getTime()}"></div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games available</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
+  const matchday=edit?'':`<details class="matchday"><summary>Matchday: getting to the stadium</summary><ul><li><strong>White Hart Lane</strong> (Overground from Liverpool Street) is the closest, about a five-minute walk.</li><li><strong>Northumberland Park</strong> (trains from Liverpool Street and Tottenham Hale) is also close by.</li><li><strong>Tottenham Hale</strong> and <strong>Seven Sisters</strong> (Victoria line) are a longer walk, with managed queues to get back in after the match.</li><li>Driving isn't recommended, as roads around the stadium close on matchdays.</li></ul><p>Check the club's <a href="https://www.tottenhamhotspur.com/the-stadium/attending-matches/getting-here/" target="_blank" rel="noopener">Getting Here page</a> before each game for station closures.</p></details>`;
   const take=edit?'':`<section class="take"><h3>Take the fixtures with you</h3><button class="btn pri" data-dl="free">Available games to my calendar</button><button class="btn" data-dl="all">Whole home schedule to my calendar</button><button class="btn" id="print">Print or save as PDF</button></section>`;
   const json=edit?JSON.stringify(st,null,2):'';
   document.getElementById('root').innerHTML=`
-  <header class="band">${BOWL}<div class="wrap"><p class="kick">Tottenham Hotspur &middot; 2026/27 home games</p><h1>Tickets available to members</h1><p class="lede">For the Spurs home games we're not going to.</p>
+  <header class="band">${BOWL}<div class="wrap"><p class="kick">Tottenham Hotspur &middot; 2026/27 home games</p><h1>2 tickets available to Spurs members</h1><p class="lede">For the Spurs home games we're not going to.</p>
   <div class="seats"><div><small>Area</small><b>${esc(st.area)}</b></div><div><small>Row</small><b>${esc(st.row)}</b></div><div><small>Seats</small><b>${esc(st.seats)}</b></div></div>
   ${st.contact?`<div class="contact">${esc(st.contact)}</div>`:''}
+  <details class="how"><summary>How do I get a ticket?</summary><ol><li>Send Dan your Spurs account number (CRN). One Hotspur Members already have one; anyone else can set up a Spurs account.</li><li>Dan adds you to his network and forwards the ticket using the club's Ticket Share.</li><li>You'll get an email from Spurs to accept it, and the ticket goes onto your phone as a digital ticket.</li></ol></details>
   ${st.exchange?`<div class="notice"><strong>Please note:</strong> ${esc(st.exchange)}</div>`:''}</div></header>
   <main><div class="wrap">${hero}
   ${edit?`<div class="set"><label>Area<input id="area" value="${esc(st.area)}"></label><label>Row<input id="row" value="${esc(st.row)}"></label><label>Seats<input id="seats" value="${esc(st.seats)}"></label><label>Weeks before kick-off to ask by<input id="weeks" type="number" min="1" max="8" value="${esc(st.weeks)}"></label><label class="w">Message at the top<input id="contact" value="${esc(st.contact)}"></label><label class="w">Ticket Exchange note (top and bottom)<input id="exchange" value="${esc(st.exchange)}"></label></div>`:`<div class="bar"><div class="seg" role="group" aria-label="Show"><button data-f="all" aria-pressed="${filter==='all'}">All games</button><button data-f="av" aria-pressed="${filter==='av'}">Available only</button></div></div>`}
-  ${body}${take}
+  ${body}${matchday}${take}
   ${edit?`<div class="set"><p class="help"><strong>To publish your changes:</strong> press "Copy and open GitHub" below. On the GitHub page, select everything in the file, paste, then press "Commit changes". The live page updates in about a minute. If the copy doesn't work, copy the text from this box instead.</p><textarea class="w" readonly id="out" aria-label="Updated games list">${esc(json)}</textarea></div>`:''}
   </div></main>
   <footer><div class="wrap">${st.exchange?`<p><strong>${esc(st.exchange)}</strong></p>`:''}<p>Kick-off times can move for TV, so check the club site before travelling. Cup games are not part of the season ticket and are not listed.</p><p>Last updated ${esc(st.updated)}.${edit?'':' <button class="lnk" id="edit">Edit</button>'}</p>${msg&&!edit?`<p class="msg">${esc(msg)}</p>`:''}</div></footer>

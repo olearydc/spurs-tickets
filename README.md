@@ -12,3 +12,7 @@ All the game details live in `games.json`. Two ways to change it:
 2. Or edit `games.json` on GitHub directly. Each game has a status in `st`: `ours`, `av` (available), `gone` (taken) or `ex` (listed on the Ticket Exchange). `n` is how many tickets are free (1 or 2).
 
 The page updates about a minute after a commit.
+
+## Kick-off times
+
+Every Monday morning, a small job (`.github/workflows/update-fixtures.yml`) checks the club's fixture list and updates any home game whose date or time has moved. It never changes statuses or notes. You can also run it by hand from the **Actions** tab: choose "Update kick-off times" and press **Run workflow**.
