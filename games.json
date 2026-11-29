@@ -60,7 +60,7 @@
       "id": "mci",
       "dt": "2027-02-10T20:00",
       "opp": "Manchester City",
-      "st": "av",
+      "st": "gone",
       "n": 2,
       "note": ""
     },
@@ -100,7 +100,7 @@
       "id": "che",
       "dt": "2027-05-08T15:00",
       "opp": "Chelsea",
-      "st": "av",
+      "st": "gone",
       "n": 2,
       "note": ""
     },
@@ -108,7 +108,7 @@
       "id": "mun",
       "dt": "2027-05-23T15:00",
       "opp": "Manchester United",
-      "st": "av",
+      "st": "gone",
       "n": 2,
       "note": ""
     }
