@@ -68,7 +68,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #6ea0
 .t .links .cal{min-height:34px;font-size:13px;padding:0 12px}
 .t .s{padding:14px 18px;display:flex;align-items:center}
 .pill{font:700 14px/1.25 Archivo,sans-serif;padding:6px 12px;border-radius:999px;white-space:nowrap}
-.av .pill{white-space:normal;max-width:170px;text-align:center;border-radius:12px}
+.av .pill{white-space:nowrap}
+@media(max-width:600px){.av .pill{font-size:12.5px;padding:5px 12px}}
 .av .pill{background:var(--navy);color:#fff}
 .ours .pill{border:2px solid var(--mut);color:var(--mut);transform:rotate(-4deg)}
 .gone .pill{background:var(--line);color:var(--mut)}
@@ -130,6 +131,8 @@ textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border
 .matchday ul{margin:0 0 8px;padding-left:20px}.matchday li{margin:4px 0}
 .matchday p{margin:0 0 14px;color:var(--mut);font-size:14px}.matchday a{color:inherit}
 @media print{.how,.matchday{display:none}}
+.pill{flex:none}
+@media(max-width:600px){.t .s{grid-column:1/-1;padding:0 14px 14px}.t .d{border-radius:14px 0 0 0}}
 </style></head><body><div id="root"><p class="loading">Loading fixtures...</p></div>
 <script>
 {
