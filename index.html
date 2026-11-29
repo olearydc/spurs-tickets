@@ -95,7 +95,9 @@ footer strong{color:#fff}
 .help{grid-column:1/-1;font-size:14px;color:var(--mut);margin:0}
 textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px}
 .loading{padding:60px 16px;text-align:center;color:var(--mut)}
+.cd{margin-top:10px;font-size:13px;color:#ffffff99;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 @media print{
+  .cd{display:none}
   body{background:#fff;color:#000;font-size:12px}
   .bowl,.bar,.take,.links,.lnk,.savebar,.hero .acts,.msg{display:none!important}
   .band,footer{background:#fff!important;color:#000!important;padding:0 0 10px}
@@ -124,7 +126,7 @@ const askBy=(g,st)=>{const d=new Date(g.dt.slice(0,10)+'T00:00');d.setDate(d.get
 const late=(g,st)=>g.st==='av'&&askBy(g,st)<today;
 const open=(g,st)=>g.st==='av'&&!late(g,st);
 const fmt=d=>`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()].slice(0,3)}`;
-function status(g,st){if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','Ask Dan'];return['av',g.n==1?'1 ticket free':'2 tickets free']}
+function status(g,st){if(g.st==='ex')return['gone','On Ticket Exchange'];if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','Ask Dan'];return['av',g.n==1?'1 ticket free':'2 tickets free']}
 function utc(dt,addH){const y=+dt.slice(0,4),mo=+dt.slice(5,7),d=+dt.slice(8,10),h=+dt.slice(11,13),mi=+dt.slice(14,16);const bst=(mo>3&&mo<10)||(mo===3&&d>=28)||(mo===10&&d<25);return new Date(Date.UTC(y,mo-1,d,h-(bst?1:0)+addH,mi)).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'}
 const gcal=(g,st)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Spurs v '+g.opp)+'&dates='+utc(g.dt,0)+'/'+utc(g.dt,2)+'&location='+encodeURIComponent(VENUE)+'&details='+encodeURIComponent(seatLine(st));
 const ie=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m);
@@ -141,7 +143,7 @@ function ticket(g,st,edit){
   if(edit){
     const b=(v,t)=>`<button data-g="${g.id}" data-st="${v}" aria-pressed="${g.st===v}">${t}</button>`;
     const nb=(v,t)=>`<button data-g="${g.id}" data-n="${v}" aria-pressed="${g.n==v}">${t}</button>`;
-    h+=`<div class="ed"><div class="seg">${b('ours','Ours')}${b('av','Available')}${b('gone','Taken')}</div>${g.st==='av'?`<div class="seg">${nb(2,'2 free')}${nb(1,'1 free')}</div>`:''}<input data-note="${g.id}" value="${esc(g.note)}" placeholder="Note shown to everyone (optional)" aria-label="Note for ${esc(g.opp)}"></div>`;
+    h+=`<div class="ed"><div class="seg">${b('ours','Ours')}${b('av','Available')}${b('gone','Taken')}${b('ex','On Exchange')}</div>${g.st==='av'?`<div class="seg">${nb(2,'2 free')}${nb(1,'1 free')}</div>`:''}<input data-note="${g.id}" value="${esc(g.note)}" placeholder="Note shown to everyone (optional)" aria-label="Note for ${esc(g.opp)}"></div>`;
   }
   return h+'</div>';
 }
@@ -154,7 +156,7 @@ function render(){
   for(const g of shown){const d=new Date(g.dt),k=M[d.getMonth()]+' '+d.getFullYear();if(k!==last){body+=`<div class="month">${k}</div>`;last=k}body+=ticket(g,st,edit)}
   if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing free right now. Check back later.':'No home matches left this season.'}</div>`;
   let hero='';
-  if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next free game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'}</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games free</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
+  if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next free game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'}</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div><div class="cd" id="cd" data-ko="${utc(next.dt,0)}" data-ask="${askBy(next,st).getTime()}"></div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games free</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
   const take=edit?'':`<section class="take"><h3>Take the fixtures with you</h3><button class="btn pri" data-dl="free">Free games to my calendar</button><button class="btn" data-dl="all">Whole home schedule to my calendar</button><button class="btn" id="print">Print or save as PDF</button></section>`;
   const json=edit?JSON.stringify(st,null,2):'';
   document.getElementById('root').innerHTML=`
@@ -195,6 +197,8 @@ document.addEventListener('input',e=>{
   else if(['contact','exchange','area','row','seats'].includes(t.id))draft[t.id]=t.value;
   const o=document.getElementById('out');if(o)o.value=JSON.stringify(draft,null,2);
 });
+function tick(){const el=document.getElementById('cd');if(!el)return;const k=el.dataset.ko,ko=Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8),+k.slice(9,11),+k.slice(11,13)),now=Date.now(),ms=ko-now;if(ms<=0){el.textContent='';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);const left=+el.dataset.ask+864e5-now,ask=Math.floor(left/864e5);el.textContent='Kick-off in '+(d?d+(d==1?' day ':' days '):'')+h+(h==1?' hr ':' hrs ')+m+' min'+(left<=0?'':ask<1?' \u00b7 last day to ask':' \u00b7 '+ask+(ask==1?' day':' days')+' left to ask')}
+setInterval(tick,30000);new MutationObserver(tick).observe(document.getElementById('root'),{childList:true});
 fetch('games.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{S=j;render()}).catch(()=>{document.getElementById('root').innerHTML='<p class="loading">Could not load the fixtures. Please refresh the page.</p>'});
 }
 </script></body></html>
