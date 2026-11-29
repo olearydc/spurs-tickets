@@ -1,0 +1,24 @@
+{
+  "contact": "Fancy a game? Message Dan if you'd like any of the available ones.",
+  "exchange": "Any game nobody claims goes back to Spurs to be resold on the Ticket Exchange, about 2 to 3 weeks before kick-off. Please ask before the date shown on each game.",
+  "weeks": 3,
+  "area": "256",
+  "row": "46",
+  "seats": "257 & 258",
+  "updated": "29 Nov 2026",
+  "games": [
+    {"id": "ful", "dt": "2026-12-03T20:00", "opp": "Fulham", "st": "av", "n": 2, "note": ""},
+    {"id": "ars", "dt": "2026-12-06T16:30", "opp": "Arsenal", "st": "ours", "n": 2, "note": ""},
+    {"id": "bou", "dt": "2026-12-26T15:00", "opp": "Bournemouth", "st": "av", "n": 2, "note": ""},
+    {"id": "bha", "dt": "2026-12-29T19:30", "opp": "Brighton & Hove Albion", "st": "av", "n": 2, "note": ""},
+    {"id": "lee", "dt": "2027-01-17T16:30", "opp": "Leeds United", "st": "av", "n": 2, "note": ""},
+    {"id": "sun", "dt": "2027-01-31T14:00", "opp": "Sunderland", "st": "av", "n": 2, "note": ""},
+    {"id": "mci", "dt": "2027-02-10T20:00", "opp": "Manchester City", "st": "av", "n": 2, "note": ""},
+    {"id": "liv", "dt": "2027-02-27T15:00", "opp": "Liverpool", "st": "ours", "n": 2, "note": ""},
+    {"id": "nfo", "dt": "2027-03-13T15:00", "opp": "Nottingham Forest", "st": "av", "n": 2, "note": ""},
+    {"id": "bre", "dt": "2027-04-10T15:00", "opp": "Brentford", "st": "av", "n": 2, "note": ""},
+    {"id": "hul", "dt": "2027-04-24T15:00", "opp": "Hull City", "st": "av", "n": 2, "note": ""},
+    {"id": "che", "dt": "2027-05-08T15:00", "opp": "Chelsea", "st": "av", "n": 2, "note": ""},
+    {"id": "mun", "dt": "2027-05-23T15:00", "opp": "Manchester United", "st": "av", "n": 2, "note": ""}
+  ]
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spurs Spare Tickets</title>
+<meta name="description" content="Spare Spurs season tickets: which home games are free for friends.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#132257">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132257'/%3E%3Cpath d='M8 11h16v3a2 2 0 0 0 0 4v3H8v-3a2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,800&display=swap">
+<style>
+/* VOICE: matchday programme - confident, clean, club-quality
+   IDEA: a wallet of match tickets for the season, the next free one pulled out on top
+   PICTURE: navy stadium bowl drawn behind the title; tickets with perforated stubs
+   COLOUR and TYPE: Spurs navy #132257 and lilywhite, pale sky ground; Archivo condensed, heavy
+   LAYOUT: navy band (title, seats, notice), featured ticket, list by month, navy footer */
+:root{color-scheme:light dark;--navy:#132257;--deep:#0b1640;--bg:light-dark(#eef2fa,#081131);--card:light-dark(#fff,#121d48);--ink:light-dark(#0e1838,#eef1fa);--mut:light-dark(#5a6482,#a3adcc);--line:light-dark(#d6dcea,#26336a);--sky:#9fb6ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;line-height:1.02;margin:0}
+.wrap{max-width:860px;margin:0 auto}
+.band{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:clamp(30px,5vw,60px) max(5vw,16px) 30px}
+.bowl{position:absolute;right:-60px;bottom:-30px;width:min(560px,90vw);opacity:.9;pointer-events:none}
+.band .wrap{position:relative}
+.kick{color:var(--sky);font-weight:600;font-size:15px;margin:0 0 8px}
+h1{font-size:clamp(40px,8vw,64px);text-transform:uppercase;font-style:italic;text-wrap:balance;max-width:12ch}
+.seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.seats div{background:#ffffff12;border:1px solid #ffffff26;border-radius:10px;padding:8px 14px;min-width:90px}
+.seats small{display:block;color:var(--sky);font-size:13px}
+.seats b{font-family:Archivo,system-ui,sans-serif;font-stretch:72%;font-size:26px;line-height:1.1}
+.notice{margin-top:18px;border-left:3px solid #fff;padding:4px 0 4px 14px;color:#dfe6ff;max-width:62ch}
+.notice strong{color:#fff}
+.contact{margin-top:10px;color:#fff;font-weight:600}
+main{padding:0 max(5vw,16px) 50px}
+.hero{margin-top:-1px;background:var(--deep);color:#fff;border-radius:0 0 18px 18px;padding:22px clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;position:relative}
+.hero .lbl{color:var(--sky);font-weight:600;font-size:14px}
+.hero h2{font-size:clamp(32px,6vw,48px);text-transform:uppercase;font-style:italic;margin:4px 0 6px}
+.hero .when{font-size:17px;color:#dfe6ff}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hero .num{text-align:right}
+.hero .num b{font-family:Archivo,system-ui,sans-serif;font-stretch:72%;font-size:64px;line-height:.9;display:block}
+.hero .num span{color:var(--sky);font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:26px 0 6px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:600 15px Archivo,sans-serif;min-height:38px;padding:0 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.btn,.cal{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.hero .cal{background:#fff;color:var(--navy);border-color:#fff}
+.hero .cal.alt{background:transparent;color:#fff;border-color:#ffffff55}
+.btn.pri{background:var(--navy);color:#fff;border-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #6ea0ff;outline-offset:2px}
+.month{font:800 20px/1 Archivo,system-ui,sans-serif;font-stretch:72%;text-transform:uppercase;color:var(--mut);margin:26px 0 10px}
+.t{display:grid;grid-template-columns:96px minmax(0,1fr) auto;background:var(--card);border-radius:14px;margin-bottom:10px;position:relative;box-shadow:0 1px 0 var(--line),0 8px 22px -16px #0b164099}
+.t .d{background:var(--navy);color:#fff;border-radius:14px 0 0 14px;padding:14px 8px;text-align:center;position:relative}
+.t .d::after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;border-right:2px dotted var(--card)}
+.t .d b{display:block;font:800 38px/1 Archivo,system-ui,sans-serif;font-stretch:72%}
+.t .d small{color:var(--sky);font-size:13px;font-weight:600}
+.t .m{padding:14px 18px}
+.t h3{font-size:26px;text-transform:uppercase;font-style:italic}
+.t .meta{color:var(--mut);font-size:14px}
+.t .note{font-size:14px;margin-top:4px}
+.t .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.t .links .cal{min-height:34px;font-size:13px;padding:0 12px}
+.t .s{padding:14px 18px;display:flex;align-items:center}
+.pill{font:700 14px Archivo,sans-serif;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.av .pill{background:var(--navy);color:#fff}
+.ours .pill{border:2px solid var(--mut);color:var(--mut);transform:rotate(-4deg)}
+.gone .pill{background:var(--line);color:var(--mut)}
+.ours .d,.gone .d{background:var(--line);color:var(--mut)}.ours .d small,.gone .d small{color:var(--mut)}
+.ours:not(.editing) .m,.gone:not(.editing) .m{opacity:.6}
+.ed{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ed input{flex:1 1 200px}
+.ed .seg button{min-height:40px;padding:0 12px}
+.empty{background:var(--card);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
+.set{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:20px;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.set label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.set .w{grid-column:1/-1}
+footer{background:var(--navy);color:#dfe6ff;padding:28px max(5vw,16px) 36px;font-size:15px}
+footer p{margin:0 0 10px;max-width:66ch}
+footer strong{color:#fff}
+.lnk{background:none;border:0;color:var(--sky);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+.msg{color:var(--sky)}
+.savebar{position:sticky;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.savebar span{flex:1 1 200px;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.t{grid-template-columns:78px minmax(0,1fr)}.t .s{grid-column:2;padding:0 18px 14px}.t .d b{font-size:30px}.hero{grid-template-columns:1fr}.hero .num{text-align:left}.hero .acts{justify-content:flex-start}.set{grid-template-columns:1fr}.bowl{opacity:.3}}
+@media(prefers-reduced-motion:no-preference){.hero{animation:up .5s ease-out}@keyframes up{from{transform:translateY(10px);opacity:0}}}
+.late .pill{background:transparent;border:2px dashed var(--mut);color:var(--mut)}
+.askby{font-size:14px;font-weight:600;color:var(--navy);margin-top:2px}
+:root[data-theme=dark] .askby{color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .askby{color:var(--sky)}}
+.late .askby{color:var(--mut)}
+.take{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.take h3{font-size:22px;text-transform:uppercase;font-style:italic;flex:1 1 100%}
+.take .btn{min-height:44px}
+.help{grid-column:1/-1;font-size:14px;color:var(--mut);margin:0}
+textarea{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px}
+.loading{padding:60px 16px;text-align:center;color:var(--mut)}
+@media print{
+  body{background:#fff;color:#000;font-size:12px}
+  .bowl,.bar,.take,.links,.lnk,.savebar,.hero .acts,.msg{display:none!important}
+  .band,footer{background:#fff!important;color:#000!important;padding:0 0 10px}
+  .band *,footer *{color:#000!important}
+  .seats div{border-color:#999;background:#fff}
+  .hero{background:#fff;color:#000;border:2px solid #132257;border-radius:12px;animation:none}
+  .hero *{color:#000!important}
+  .t{break-inside:avoid;box-shadow:none;border:1px solid #bbb;margin-bottom:6px}
+  .t .d{background:#132257!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .month{margin:12px 0 6px}
+  h1{font-size:34px}
+}
+</style></head><body><div id="root"><p class="loading">Loading fixtures...</p></div>
+<script>
+{
+const REPO='olearydc/spurs-tickets';
+let S=null,draft=null,filter='all',msg='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const today=new Date();today.setHours(0,0,0,0);
+const cur=()=>draft||S;
+const upcoming=st=>st.games.filter(g=>new Date(g.dt.slice(0,10)+'T23:59')>=today);
+const VENUE='Tottenham Hotspur Stadium, 782 High Road, London N17 0BX';
+const seatLine=st=>`Area ${st.area}, Row ${st.row}, Seats ${st.seats}`;
+const askBy=(g,st)=>{const d=new Date(g.dt.slice(0,10)+'T00:00');d.setDate(d.getDate()-7*(+st.weeks||3));return d};
+const late=(g,st)=>g.st==='av'&&askBy(g,st)<today;
+const open=(g,st)=>g.st==='av'&&!late(g,st);
+const fmt=d=>`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()].slice(0,3)}`;
+function status(g,st){if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','Ask Dan'];return['av',g.n==1?'1 ticket free':'2 tickets free']}
+function utc(dt,addH){const y=+dt.slice(0,4),mo=+dt.slice(5,7),d=+dt.slice(8,10),h=+dt.slice(11,13),mi=+dt.slice(14,16);const bst=(mo>3&&mo<10)||(mo===3&&d>=28)||(mo===10&&d<25);return new Date(Date.UTC(y,mo-1,d,h-(bst?1:0)+addH,mi)).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'}
+const gcal=(g,st)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Spurs v '+g.opp)+'&dates='+utc(g.dt,0)+'/'+utc(g.dt,2)+'&location='+encodeURIComponent(VENUE)+'&details='+encodeURIComponent(seatLine(st));
+const ie=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m);
+const stamp=()=>new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+const vevent=(g,st)=>['BEGIN:VEVENT','UID:'+g.id+g.dt.slice(0,10)+'@spurs-spare-tickets','DTSTAMP:'+stamp(),'DTSTART:'+utc(g.dt,0),'DTEND:'+utc(g.dt,2),'SUMMARY:'+ie('Spurs v '+g.opp),'LOCATION:'+ie(VENUE),'DESCRIPTION:'+ie(seatLine(st)),'END:VEVENT'].join('\r\n');
+const ics=(gs,st)=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Spurs spare tickets//EN','X-WR-CALNAME:Spurs home games',...gs.map(g=>vevent(g,st)),'END:VCALENDAR',''].join('\r\n');
+function save(name,text){const u=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+const calBtns=(g,st,alt)=>`<a class="cal" href="${gcal(g,st)}" target="_blank" rel="noopener">Google Calendar</a><button class="cal${alt?' alt':''}" data-ics="${g.id}">Other calendar</button>`;
+function ticket(g,st,edit){
+  const d=new Date(g.dt),[cls,pill]=status(g,st);
+  let extra='';
+  if(g.st==='av'&&!edit)extra=late(g,st)?`<div class="askby">Past the ask-by date. It may already be on the Ticket Exchange.</div>`:`<div class="askby">Ask by ${fmt(askBy(g,st))}</div>`;
+  let h=`<div class="t ${cls}${edit?' editing':''}"><div class="d"><small>${D[d.getDay()]}</small><b>${d.getDate()}</b><small>${M[d.getMonth()].slice(0,3)}</small></div><div class="m"><h3>Spurs v ${esc(g.opp)}</h3><div class="meta">${g.dt.slice(11)} UK time &middot; Premier League</div>${extra}${g.note?`<div class="note">${esc(g.note)}</div>`:''}${!edit&&g.st!=='ours'?`<div class="links">${calBtns(g,st)}</div>`:''}</div><div class="s"><span class="pill">${esc(pill)}</span></div>`;
+  if(edit){
+    const b=(v,t)=>`<button data-g="${g.id}" data-st="${v}" aria-pressed="${g.st===v}">${t}</button>`;
+    const nb=(v,t)=>`<button data-g="${g.id}" data-n="${v}" aria-pressed="${g.n==v}">${t}</button>`;
+    h+=`<div class="ed"><div class="seg">${b('ours','Ours')}${b('av','Available')}${b('gone','Taken')}</div>${g.st==='av'?`<div class="seg">${nb(2,'2 free')}${nb(1,'1 free')}</div>`:''}<input data-note="${g.id}" value="${esc(g.note)}" placeholder="Note shown to everyone (optional)" aria-label="Note for ${esc(g.opp)}"></div>`;
+  }
+  return h+'</div>';
+}
+const BOWL=`<svg class="bowl" viewBox="0 0 560 300" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3d86"/><stop offset="1" stop-color="#132257"/></linearGradient></defs>${[0,1,2,3,4,5].map(i=>`<path d="M${20+i*14} 300 Q280 ${60+i*26} ${540-i*14} 300" fill="none" stroke="#ffffff" stroke-opacity="${.06+i*.035}" stroke-width="${10-i}"/>`).join('')}<path d="M110 300 Q280 210 450 300Z" fill="url(#gl)"/><path d="M150 300 Q280 240 410 300" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>${[90,470].map(x=>`<g><rect x="${x-2}" y="40" width="4" height="150" fill="#ffffff" fill-opacity=".18"/><rect x="${x-22}" y="28" width="44" height="16" rx="3" fill="#ffffff" fill-opacity=".55"/></g>`).join('')}</svg>`;
+function render(){
+  const st=cur(),edit=!!draft,list=upcoming(st);
+  const free=list.filter(g=>open(g,st)),next=free[0];
+  const shown=filter==='av'&&!edit?free:list;
+  let body='',last='';
+  for(const g of shown){const d=new Date(g.dt),k=M[d.getMonth()]+' '+d.getFullYear();if(k!==last){body+=`<div class="month">${k}</div>`;last=k}body+=ticket(g,st,edit)}
+  if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing free right now. Check back later.':'No home matches left this season.'}</div>`;
+  let hero='';
+  if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next free game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'}</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games free</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
+  const take=edit?'':`<section class="take"><h3>Take the fixtures with you</h3><button class="btn pri" data-dl="free">Free games to my calendar</button><button class="btn" data-dl="all">Whole home schedule to my calendar</button><button class="btn" id="print">Print or save as PDF</button></section>`;
+  const json=edit?JSON.stringify(st,null,2):'';
+  document.getElementById('root').innerHTML=`
+  <header class="band">${BOWL}<div class="wrap"><p class="kick">Tottenham Hotspur &middot; 2026/27 home games</p><h1>Spare season tickets</h1>
+  <div class="seats"><div><small>Area</small><b>${esc(st.area)}</b></div><div><small>Row</small><b>${esc(st.row)}</b></div><div><small>Seats</small><b>${esc(st.seats)}</b></div></div>
+  ${st.contact?`<div class="contact">${esc(st.contact)}</div>`:''}
+  ${st.exchange?`<div class="notice"><strong>Please note:</strong> ${esc(st.exchange)}</div>`:''}</div></header>
+  <main><div class="wrap">${hero}
+  ${edit?`<div class="set"><label>Area<input id="area" value="${esc(st.area)}"></label><label>Row<input id="row" value="${esc(st.row)}"></label><label>Seats<input id="seats" value="${esc(st.seats)}"></label><label>Weeks before kick-off to ask by<input id="weeks" type="number" min="1" max="8" value="${esc(st.weeks)}"></label><label class="w">Message at the top<input id="contact" value="${esc(st.contact)}"></label><label class="w">Ticket Exchange note (top and bottom)<input id="exchange" value="${esc(st.exchange)}"></label></div>`:`<div class="bar"><div class="seg" role="group" aria-label="Show"><button data-f="all" aria-pressed="${filter==='all'}">All games</button><button data-f="av" aria-pressed="${filter==='av'}">Available only</button></div></div>`}
+  ${body}${take}
+  ${edit?`<div class="set"><p class="help"><strong>To publish your changes:</strong> press "Copy and open GitHub" below. On the GitHub page, select everything in the file, paste, then press "Commit changes". The live page updates in about a minute. If the copy doesn't work, copy the text from this box instead.</p><textarea class="w" readonly id="out" aria-label="Updated games list">${esc(json)}</textarea></div>`:''}
+  </div></main>
+  <footer><div class="wrap">${st.exchange?`<p><strong>${esc(st.exchange)}</strong></p>`:''}<p>Kick-off times can move for TV, so check the club site before travelling. Cup games are not part of the season ticket and are not listed.</p><p>Last updated ${esc(st.updated)}.${edit?'':' <button class="lnk" id="edit">Edit</button>'}</p>${msg&&!edit?`<p class="msg">${esc(msg)}</p>`:''}</div></footer>
+  ${edit?`<div class="savebar"><span>${esc(msg||'Nothing changes for anyone else until you commit on GitHub.')}</span><button class="btn" id="cancel">Discard</button><button class="btn" id="preview">Update preview</button><button class="btn pri" id="copy">Copy and open GitHub</button></div>`:''}`;
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t||!S)return;
+  if(t.dataset.f){filter=t.dataset.f;render()}
+  else if(t.dataset.ics){const g=S.games.find(x=>x.id===t.dataset.ics);save('Spurs-v-'+g.opp.replace(/[^A-Za-z]+/g,'-')+'.ics',ics([g],S))}
+  else if(t.dataset.dl){const l=upcoming(S),gs=t.dataset.dl==='free'?l.filter(g=>open(g,S)):l;if(!gs.length){msg='No free games to add right now.';render();return}save(t.dataset.dl==='free'?'Spurs-free-games.ics':'Spurs-home-games.ics',ics(gs,S))}
+  else if(t.id==='print')window.print();
+  else if(t.id==='edit'){draft=JSON.parse(JSON.stringify(S));msg='';render();scrollTo(0,0)}
+  else if(t.id==='cancel'){draft=null;msg='';render()}
+  else if(t.id==='preview'){msg='Preview updated.';render()}
+  else if(t.id==='copy'){
+    const d=new Date();draft.updated=d.getDate()+' '+M[d.getMonth()].slice(0,3)+' '+d.getFullYear();
+    const txt=JSON.stringify(draft,null,2)+'\n';
+    let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(_){}
+    msg=ok?'Copied. Paste it into GitHub and press Commit changes.':'Could not copy automatically. Copy the text from the box above.';render();
+    window.open('https://github.com/'+REPO+'/edit/main/games.json','_blank','noopener');
+  }
+  else if(t.dataset.g){const g=draft.games.find(x=>x.id===t.dataset.g);if(t.dataset.st)g.st=t.dataset.st;if(t.dataset.n)g.n=+t.dataset.n;render()}
+});
+document.addEventListener('input',e=>{
+  if(!draft)return;const t=e.target;
+  if(t.dataset.note)draft.games.find(x=>x.id===t.dataset.note).note=t.value;
+  else if(t.id==='weeks')draft.weeks=Math.max(1,Math.min(8,+t.value||3));
+  else if(['contact','exchange','area','row','seats'].includes(t.id))draft[t.id]=t.value;
+  const o=document.getElementById('out');if(o)o.value=JSON.stringify(draft,null,2);
+});
+fetch('games.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{S=j;render()}).catch(()=>{document.getElementById('root').innerHTML='<p class="loading">Could not load the fixtures. Please refresh the page.</p>'});
+}
+</script></body></html>
