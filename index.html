@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spurs Tickets for Members</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://olearydc.github.io/spurs-tickets/">
+<meta property="og:title" content="2 tickets available to Spurs members">
+<meta property="og:description" content="Spurs home games we're not going to. Area 256, Row 46. Ask Dan before the date shown on each game.">
+<meta property="og:image" content="https://olearydc.github.io/spurs-tickets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://olearydc.github.io/spurs-tickets/og.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -177,7 +186,7 @@ function render(){
   const shown=filter==='av'&&!edit?list.filter(g=>g.st==='av'||g.st==='ex'):list;
   let body='',last='';
   for(const g of shown){const d=new Date(g.dt),k=M[d.getMonth()]+' '+d.getFullYear();if(k!==last){body+=`<div class="month">${k}</div>`;last=k}body+=ticket(g,st,edit)}
-  if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing available right now. Check back later.':'No home matches left this season.'}</div>`;
+  if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing available right now. Check back later.':'That\'s the season done. Next season\'s home games will appear here over the summer, once Spurs publish the fixtures.'}</div>`;
   let hero='';
   if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next available game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'} available to Spurs members</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))} to be sure</div><div class="cd" id="cd" data-ko="${utc(next.dt,0)}" data-ask="${askBy(next,st).getTime()}"></div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games available</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
   const matchday=edit?'':`<details class="matchday"><summary>Matchday: getting to the stadium</summary><ul><li><strong>White Hart Lane</strong> (Overground from Liverpool Street) is the closest, about a five-minute walk.</li><li><strong>Northumberland Park</strong> (trains from Liverpool Street and Tottenham Hale) is also close by.</li><li><strong>Tottenham Hale</strong> and <strong>Seven Sisters</strong> (Victoria line) are a longer walk, with managed queues to get back in after the match.</li><li>Driving isn't recommended, as roads around the stadium close on matchdays.</li></ul><p>Check the club's <a href="https://www.tottenhamhotspur.com/the-stadium/attending-matches/getting-here/" target="_blank" rel="noopener">Getting Here page</a> before each game for station closures.</p></details>`;
