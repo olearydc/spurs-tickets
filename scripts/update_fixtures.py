@@ -18,7 +18,9 @@ with urllib.request.urlopen(req, timeout=30) as r:
 
 today = datetime.date.today().isoformat()
 home = [m for m in feed if m["homeTeam"]["id"] == "6" and m["competition"] == "Premier League"]
-by_id = {g["id"]: g for g in data["games"]}
+season_start = f"{start}-07-01"
+# only match games from this season, so next season's fixtures never overwrite this season's
+by_id = {g["id"]: g for g in data["games"] if g["dt"] >= season_start}
 changes = []
 for m in home:
     gid = m["awayTeam"]["abbr"].lower()
@@ -27,7 +29,7 @@ for m in home:
         continue
     g = by_id.get(gid)
     if g is None:
-        data["games"].append({"id": gid, "dt": dt, "opp": m["awayTeam"]["name"], "st": "av", "n": 2, "note": ""})
+        data["games"].append({"id": gid if not any(x["id"] == gid for x in data["games"]) else f"{gid}{start}", "dt": dt, "opp": m["awayTeam"]["name"], "st": "av", "n": 2, "note": ""})
         changes.append(f"added Spurs v {m['awayTeam']['name']} on {dt}")
     elif g["dt"] != dt:
         changes.append(f"Spurs v {g['opp']}: {g['dt']} -> {dt}")
