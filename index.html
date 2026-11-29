@@ -32,7 +32,7 @@ h1{font-size:clamp(36px,7vw,58px);text-transform:uppercase;font-style:italic;tex
 .notice strong{color:#fff}
 .contact{margin-top:10px;color:#fff;font-weight:600}
 main{padding:0 max(5vw,16px) 50px}
-.hero{margin-top:-1px;background:var(--deep);color:#fff;border-radius:0 0 18px 18px;padding:22px clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;position:relative}
+.hero{margin-top:28px;background:var(--deep);color:#fff;border-radius:18px;box-shadow:0 14px 30px -18px #0b1640aa;padding:22px clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;position:relative}
 .hero .lbl{color:var(--sky);font-weight:600;font-size:14px}
 .hero h2{font-size:clamp(32px,6vw,48px);text-transform:uppercase;font-style:italic;margin:4px 0 6px}
 .hero .when{font-size:17px;color:#dfe6ff}
@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #6ea0
 .av .pill{background:var(--navy);color:#fff}
 .ours .pill{border:2px solid var(--mut);color:var(--mut);transform:rotate(-4deg)}
 .gone .pill{background:var(--line);color:var(--mut)}
-.ours .d,.gone .d{background:var(--line);color:var(--mut)}.ours .d small,.gone .d small{color:var(--mut)}
+.ours .d,.gone .d,.late .d{background:var(--line);color:var(--mut)}.ours .d small,.gone .d small,.late .d small{color:var(--mut)}
 .ours:not(.editing) .m,.gone:not(.editing) .m{opacity:.6}
 .ed{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input{font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -127,7 +127,7 @@ const askBy=(g,st)=>{const d=new Date(g.dt.slice(0,10)+'T00:00');d.setDate(d.get
 const late=(g,st)=>g.st==='av'&&askBy(g,st)<today;
 const open=(g,st)=>g.st==='av'&&!late(g,st);
 const fmt=d=>`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()].slice(0,3)}`;
-function status(g,st){if(g.st==='ex')return['gone','On Ticket Exchange'];if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','Ask Dan'];return['av',g.n==1?'1 ticket available':'2 tickets available']}
+function status(g,st){if(g.st==='ex')return['gone','On Ticket Exchange'];if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','On Ticket Exchange'];return['av',g.n==1?'1 ticket available':'2 tickets available']}
 function utc(dt,addH){const y=+dt.slice(0,4),mo=+dt.slice(5,7),d=+dt.slice(8,10),h=+dt.slice(11,13),mi=+dt.slice(14,16);const bst=(mo>3&&mo<10)||(mo===3&&d>=28)||(mo===10&&d<25);return new Date(Date.UTC(y,mo-1,d,h-(bst?1:0)+addH,mi)).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'}
 const gcal=(g,st)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Spurs v '+g.opp)+'&dates='+utc(g.dt,0)+'/'+utc(g.dt,2)+'&location='+encodeURIComponent(VENUE)+'&details='+encodeURIComponent(seatLine(st));
 const ie=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m);
@@ -139,7 +139,7 @@ const calBtns=(g,st,alt)=>`<a class="cal" href="${gcal(g,st)}" target="_blank" r
 function ticket(g,st,edit){
   const d=new Date(g.dt),[cls,pill]=status(g,st);
   let extra='';
-  if(g.st==='av'&&!edit)extra=late(g,st)?`<div class="askby">Past the ask-by date. It may already be on the Ticket Exchange.</div>`:`<div class="askby">Ask by ${fmt(askBy(g,st))}</div>`;
+  if(g.st==='av'&&!edit)extra=late(g,st)?`<div class="askby">Placed on the Ticket Exchange and may already be sold. Ask Dan to confirm.</div>`:`<div class="askby">Ask by ${fmt(askBy(g,st))}</div>`;
   let h=`<div class="t ${cls}${edit?' editing':''}"><div class="d"><small>${D[d.getDay()]}</small><b>${d.getDate()}</b><small>${M[d.getMonth()].slice(0,3)}</small></div><div class="m"><h3>Spurs v ${esc(g.opp)}</h3><div class="meta">${g.dt.slice(11)} UK time &middot; Premier League</div>${extra}${g.note?`<div class="note">${esc(g.note)}</div>`:''}${!edit&&g.st!=='ours'?`<div class="links">${calBtns(g,st)}</div>`:''}</div><div class="s"><span class="pill">${esc(pill)}</span></div>`;
   if(edit){
     const b=(v,t)=>`<button data-g="${g.id}" data-st="${v}" aria-pressed="${g.st===v}">${t}</button>`;
