@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spurs Spare Tickets</title>
-<meta name="description" content="Spare Spurs season tickets: which home games are free for friends.">
+<title>Spurs Tickets for Members</title>
+<meta name="description" content="Spurs home games we're not going to, with tickets available to members.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#132257">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132257'/%3E%3Cpath d='M8 11h16v3a2 2 0 0 0 0 4v3H8v-3a2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
@@ -22,7 +22,8 @@ h1,h2,h3,.cond{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;l
 .bowl{position:absolute;right:-60px;bottom:-30px;width:min(560px,90vw);opacity:.9;pointer-events:none}
 .band .wrap{position:relative}
 .kick{color:var(--sky);font-weight:600;font-size:15px;margin:0 0 8px}
-h1{font-size:clamp(40px,8vw,64px);text-transform:uppercase;font-style:italic;text-wrap:balance;max-width:12ch}
+h1{font-size:clamp(36px,7vw,58px);text-transform:uppercase;font-style:italic;text-wrap:balance;max-width:16ch}
+.lede{margin:10px 0 0;font-size:18px;color:#dfe6ff}
 .seats{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .seats div{background:#ffffff12;border:1px solid #ffffff26;border-radius:10px;padding:8px 14px;min-width:90px}
 .seats small{display:block;color:var(--sky);font-size:13px}
@@ -126,7 +127,7 @@ const askBy=(g,st)=>{const d=new Date(g.dt.slice(0,10)+'T00:00');d.setDate(d.get
 const late=(g,st)=>g.st==='av'&&askBy(g,st)<today;
 const open=(g,st)=>g.st==='av'&&!late(g,st);
 const fmt=d=>`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()].slice(0,3)}`;
-function status(g,st){if(g.st==='ex')return['gone','On Ticket Exchange'];if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','Ask Dan'];return['av',g.n==1?'1 ticket free':'2 tickets free']}
+function status(g,st){if(g.st==='ex')return['gone','On Ticket Exchange'];if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','Ask Dan'];return['av',g.n==1?'1 ticket available':'2 tickets available']}
 function utc(dt,addH){const y=+dt.slice(0,4),mo=+dt.slice(5,7),d=+dt.slice(8,10),h=+dt.slice(11,13),mi=+dt.slice(14,16);const bst=(mo>3&&mo<10)||(mo===3&&d>=28)||(mo===10&&d<25);return new Date(Date.UTC(y,mo-1,d,h-(bst?1:0)+addH,mi)).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'}
 const gcal=(g,st)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Spurs v '+g.opp)+'&dates='+utc(g.dt,0)+'/'+utc(g.dt,2)+'&location='+encodeURIComponent(VENUE)+'&details='+encodeURIComponent(seatLine(st));
 const ie=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m);
@@ -143,7 +144,7 @@ function ticket(g,st,edit){
   if(edit){
     const b=(v,t)=>`<button data-g="${g.id}" data-st="${v}" aria-pressed="${g.st===v}">${t}</button>`;
     const nb=(v,t)=>`<button data-g="${g.id}" data-n="${v}" aria-pressed="${g.n==v}">${t}</button>`;
-    h+=`<div class="ed"><div class="seg">${b('ours','Ours')}${b('av','Available')}${b('gone','Taken')}${b('ex','On Exchange')}</div>${g.st==='av'?`<div class="seg">${nb(2,'2 free')}${nb(1,'1 free')}</div>`:''}<input data-note="${g.id}" value="${esc(g.note)}" placeholder="Note shown to everyone (optional)" aria-label="Note for ${esc(g.opp)}"></div>`;
+    h+=`<div class="ed"><div class="seg">${b('ours','Ours')}${b('av','Available')}${b('gone','Taken')}${b('ex','On Exchange')}</div>${g.st==='av'?`<div class="seg">${nb(2,'2 available')}${nb(1,'1 available')}</div>`:''}<input data-note="${g.id}" value="${esc(g.note)}" placeholder="Note shown to everyone (optional)" aria-label="Note for ${esc(g.opp)}"></div>`;
   }
   return h+'</div>';
 }
@@ -154,13 +155,13 @@ function render(){
   const shown=filter==='av'&&!edit?free:list;
   let body='',last='';
   for(const g of shown){const d=new Date(g.dt),k=M[d.getMonth()]+' '+d.getFullYear();if(k!==last){body+=`<div class="month">${k}</div>`;last=k}body+=ticket(g,st,edit)}
-  if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing free right now. Check back later.':'No home matches left this season.'}</div>`;
+  if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing available right now. Check back later.':'No home matches left this season.'}</div>`;
   let hero='';
-  if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next free game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'}</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div><div class="cd" id="cd" data-ko="${utc(next.dt,0)}" data-ask="${askBy(next,st).getTime()}"></div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games free</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
-  const take=edit?'':`<section class="take"><h3>Take the fixtures with you</h3><button class="btn pri" data-dl="free">Free games to my calendar</button><button class="btn" data-dl="all">Whole home schedule to my calendar</button><button class="btn" id="print">Print or save as PDF</button></section>`;
+  if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next available game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'}</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div><div class="cd" id="cd" data-ko="${utc(next.dt,0)}" data-ask="${askBy(next,st).getTime()}"></div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games available</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
+  const take=edit?'':`<section class="take"><h3>Take the fixtures with you</h3><button class="btn pri" data-dl="free">Available games to my calendar</button><button class="btn" data-dl="all">Whole home schedule to my calendar</button><button class="btn" id="print">Print or save as PDF</button></section>`;
   const json=edit?JSON.stringify(st,null,2):'';
   document.getElementById('root').innerHTML=`
-  <header class="band">${BOWL}<div class="wrap"><p class="kick">Tottenham Hotspur &middot; 2026/27 home games</p><h1>Spare season tickets</h1>
+  <header class="band">${BOWL}<div class="wrap"><p class="kick">Tottenham Hotspur &middot; 2026/27 home games</p><h1>Tickets available to members</h1><p class="lede">For the Spurs home games we're not going to.</p>
   <div class="seats"><div><small>Area</small><b>${esc(st.area)}</b></div><div><small>Row</small><b>${esc(st.row)}</b></div><div><small>Seats</small><b>${esc(st.seats)}</b></div></div>
   ${st.contact?`<div class="contact">${esc(st.contact)}</div>`:''}
   ${st.exchange?`<div class="notice"><strong>Please note:</strong> ${esc(st.exchange)}</div>`:''}</div></header>
@@ -176,7 +177,7 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t||!S)return;
   if(t.dataset.f){filter=t.dataset.f;render()}
   else if(t.dataset.ics){const g=S.games.find(x=>x.id===t.dataset.ics);save('Spurs-v-'+g.opp.replace(/[^A-Za-z]+/g,'-')+'.ics',ics([g],S))}
-  else if(t.dataset.dl){const l=upcoming(S),gs=t.dataset.dl==='free'?l.filter(g=>open(g,S)):l;if(!gs.length){msg='No free games to add right now.';render();return}save(t.dataset.dl==='free'?'Spurs-free-games.ics':'Spurs-home-games.ics',ics(gs,S))}
+  else if(t.dataset.dl){const l=upcoming(S),gs=t.dataset.dl==='free'?l.filter(g=>open(g,S)):l;if(!gs.length){msg='No available games to add right now.';render();return}save(t.dataset.dl==='free'?'Spurs-available-games.ics':'Spurs-home-games.ics',ics(gs,S))}
   else if(t.id==='print')window.print();
   else if(t.id==='edit'){draft=JSON.parse(JSON.stringify(S));msg='';render();scrollTo(0,0)}
   else if(t.id==='cancel'){draft=null;msg='';render()}
