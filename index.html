@@ -67,7 +67,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #6ea0
 .t .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .t .links .cal{min-height:34px;font-size:13px;padding:0 12px}
 .t .s{padding:14px 18px;display:flex;align-items:center}
-.pill{font:700 14px Archivo,sans-serif;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill{font:700 14px/1.25 Archivo,sans-serif;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.av .pill{white-space:normal;max-width:170px;text-align:center;border-radius:12px}
 .av .pill{background:var(--navy);color:#fff}
 .ours .pill{border:2px solid var(--mut);color:var(--mut);transform:rotate(-4deg)}
 .gone .pill{background:var(--line);color:var(--mut)}
@@ -145,7 +146,7 @@ const askBy=(g,st)=>{const d=new Date(g.dt.slice(0,10)+'T00:00');d.setDate(d.get
 const late=(g,st)=>g.st==='av'&&askBy(g,st)<today;
 const open=(g,st)=>g.st==='av'&&!late(g,st);
 const fmt=d=>`${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()].slice(0,3)}`;
-function status(g,st){if(g.st==='ex')return['late','On Ticket Exchange'];if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','On Ticket Exchange'];return['av',g.n==1?'1 ticket available':'2 tickets available']}
+function status(g,st){if(g.st==='ex')return['late','On Ticket Exchange'];if(g.st==='ours')return['ours',"We're going"];if(g.st==='gone')return['gone','Taken'];if(late(g,st))return['late','On Ticket Exchange'];return['av',g.n==1?'1 ticket available to Spurs members':'2 tickets available to Spurs members']}
 function utc(dt,addH){const y=+dt.slice(0,4),mo=+dt.slice(5,7),d=+dt.slice(8,10),h=+dt.slice(11,13),mi=+dt.slice(14,16);const bst=(mo>3&&mo<10)||(mo===3&&d>=28)||(mo===10&&d<25);return new Date(Date.UTC(y,mo-1,d,h-(bst?1:0)+addH,mi)).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'}
 const gcal=(g,st)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Spurs v '+g.opp)+'&dates='+utc(g.dt,0)+'/'+utc(g.dt,2)+'&location='+encodeURIComponent(VENUE)+'&details='+encodeURIComponent(seatLine(st));
 const ie=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m);
@@ -175,7 +176,7 @@ function render(){
   for(const g of shown){const d=new Date(g.dt),k=M[d.getMonth()]+' '+d.getFullYear();if(k!==last){body+=`<div class="month">${k}</div>`;last=k}body+=ticket(g,st,edit)}
   if(!shown.length)body=`<div class="empty">${filter==='av'?'Nothing available right now. Check back later.':'No home matches left this season.'}</div>`;
   let hero='';
-  if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next available game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'}</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div><div class="cd" id="cd" data-ko="${utc(next.dt,0)}" data-ask="${askBy(next,st).getTime()}"></div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games available</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
+  if(next&&!edit){const d=new Date(next.dt);hero=`<section class="hero"><div><div class="lbl">Next available game</div><h2>Spurs v ${esc(next.opp)}</h2><div class="when">${DL[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} &middot; ${next.dt.slice(11)} UK time &middot; ${next.n==1?'1 ticket':'2 tickets'} available to Spurs members</div><div class="when" style="color:var(--sky);margin-top:4px">Ask by ${fmt(askBy(next,st))}</div><div class="cd" id="cd" data-ko="${utc(next.dt,0)}" data-ask="${askBy(next,st).getTime()}"></div></div><div><div class="num"><b>${free.length}</b><span>of ${list.length} home games available</span></div><div class="acts" style="margin-top:12px">${calBtns(next,st,true)}</div></div></section>`}
   const matchday=edit?'':`<details class="matchday"><summary>Matchday: getting to the stadium</summary><ul><li><strong>White Hart Lane</strong> (Overground from Liverpool Street) is the closest, about a five-minute walk.</li><li><strong>Northumberland Park</strong> (trains from Liverpool Street and Tottenham Hale) is also close by.</li><li><strong>Tottenham Hale</strong> and <strong>Seven Sisters</strong> (Victoria line) are a longer walk, with managed queues to get back in after the match.</li><li>Driving isn't recommended, as roads around the stadium close on matchdays.</li></ul><p>Check the club's <a href="https://www.tottenhamhotspur.com/the-stadium/attending-matches/getting-here/" target="_blank" rel="noopener">Getting Here page</a> before each game for station closures.</p></details>`;
   const take=edit?'':`<section class="take"><h3>Take the fixtures with you</h3><button class="btn pri" data-dl="free">Available games to my calendar</button><button class="btn" data-dl="all">Whole home schedule to my calendar</button><button class="btn" id="print">Print or save as PDF</button></section>`;
   const json=edit?JSON.stringify(st,null,2):'';
