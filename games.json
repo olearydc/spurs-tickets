@@ -6,7 +6,7 @@
   "row": "46",
   "seats": "257 & 258",
   "stand": "South Stand",
-  "updated": "29 Nov 2026",
+  "updated": "30 Nov 2026",
   "games": [
     {
       "id": "ful",
@@ -36,17 +36,17 @@
       "id": "bha",
       "dt": "2026-12-29T19:30",
       "opp": "Brighton & Hove Albion",
-      "st": "av",
+      "st": "gone",
       "n": 2,
-      "note": ""
+      "note": "Gene and Cecilia"
     },
     {
       "id": "lee",
       "dt": "2027-01-17T16:30",
       "opp": "Leeds United",
-      "st": "gone",
+      "st": "av",
       "n": 2,
-      "note": "Maybe"
+      "note": ""
     },
     {
       "id": "sun",
